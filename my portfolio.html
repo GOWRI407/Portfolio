@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gowri T | AI &amp; Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --cream: #F7EFE2;
+    --cream-dark: #EDE2D0;
+    --green: #2F4533;
+    --green-dark: #233526;
+    --yellow: #F6AD1B;
+    --coral: #F3653E;
+    --black: #0D0D0D;
+    --ink: #2A2825;
+    --muted-cream: #D5DDD4;
+    --white: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  .display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 900;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    letter-spacing: -0.02em;
+  }
+
+  /* 4-pointed star SVG helper */
+  .star {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  /* NAV */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247, 239, 226, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(13, 13, 13, 0.06);
+  }
+  nav {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 1.15rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--black);
+    font-size: 1.35rem;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--coral); }
+  .nav-cta {
+    background: var(--yellow);
+    color: var(--black) !important;
+    font-weight: 700 !important;
+    padding: 0.55rem 1.35rem;
+    border-radius: 999px;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(246, 173, 27, 0.35);
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 3.5rem 5% 4.5rem;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+  }
+  .hero-left h1 {
+    font-size: clamp(3.2rem, 6vw, 5.1rem);
+    line-height: 1.02;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+  }
+  .hero-bio {
+    color: var(--ink);
+    font-size: 1rem;
+    max-width: 440px;
+    margin-bottom: 2rem;
+  }
+  .hero-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--coral);
+    color: var(--white);
+    text-decoration: none;
+    padding: 0.85rem 1.7rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-pill-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(243, 101, 62, 0.3);
+  }
+  .hero-socials {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-soc {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(13, 13, 13, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--black);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .hero-soc:hover {
+    background: var(--black);
+    color: var(--cream);
+    border-color: var(--black);
+    transform: translateY(-2px);
+  }
+
+  /* HERO RIGHT VISUAL + OVERLAPPING CONTACT CARD */
+  .hero-right {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 5.5rem;
+  }
+  .portrait-box {
+    width: 320px;
+    height: 350px;
+    background: var(--green);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .portrait-circle {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.2rem;
+  }
+  .portrait-initials {
+    font-size: 4.2rem;
+    line-height: 1;
+    color: var(--green);
+  }
+  .portrait-role {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-top: 0.4rem;
+  }
+  .float-pill {
+    position: absolute;
+    background: var(--yellow);
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.65rem 1.5rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(13, 13, 13, 0.12);
+    white-space: nowrap;
+  }
+  .pill-left { left: -45px; top: 58%; }
+  .pill-right { right: -30px; bottom: 26px; z-index: 3; }
+
+  .contact-float-card {
+    position: absolute;
+    bottom: -110px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    background: var(--black);
+    color: var(--white);
+    padding: 1.6rem 1.8rem;
+    z-index: 10;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+  }
+  .contact-float-card h3 {
+    font-size: 2rem;
+    margin-bottom: 0.9rem;
+    color: var(--white);
+  }
+  .cf-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    color: #EAEAEA;
+    margin-bottom: 0.55rem;
+    text-decoration: none;
+  }
+  .cf-row:hover { color: var(--yellow); }
+  .cf-row i { width: 16px; text-align: center; color: var(--white); font-size: 0.85rem; }
+
+  /* FOREST GREEN RESUME SECTION */
+  .resume-band {
+    background: var(--green);
+    color: var(--white);
+    padding: 5rem 5% 4.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .resume-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    position: relative;
+    z-index: 2;
+  }
+  .resume-watermark {
+    position: absolute;
+    right: 4%;
+    top: 2.5rem;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(4.5rem, 9vw, 8rem);
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(246, 173, 27, 0.22);
+    pointer-events: none;
+    user-select: none;
+    text-align: right;
+    z-index: 1;
+  }
+
+  .sec-heading-yellow {
+    color: var(--yellow);
+    font-size: 2.3rem;
+    margin-bottom: 1.8rem;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 0.2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    bottom: 24px;
+    width: 1.5px;
+    background: rgba(255, 255, 255, 0.25);
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 22px 92px 1fr;
+    gap: 0.9rem;
+    margin-bottom: 1.65rem;
+    align-items: start;
+    position: relative;
+  }
+  .tl-year {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+  .tl-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+  .tl-sub {
+    font-size: 0.84rem;
+    color: var(--muted-cream);
+    margin-top: 0.2rem;
+  }
+
+  /* YELLOW EXPERIENCE CARD (overhangs into cream section) */
+  .exp-card-wrap {
+    position: relative;
+    margin-top: 2.2rem;
+  }
+  .exp-card {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 2.2rem 2.2rem 2.4rem;
+    margin-bottom: -8.5rem;
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+  }
+  .exp-card h2 {
+    font-size: 2.3rem;
+    color: var(--black);
+    margin-bottom: 1.6rem;
+  }
+  .exp-card .timeline::before {
+    background: rgba(13, 13, 13, 0.18);
+  }
+  .exp-card .tl-item {
+    grid-template-columns: 22px 92px 1fr;
+  }
+  .exp-card .tl-sub {
+    color: #2B2518;
+  }
+  .hash-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.6rem;
+  }
+  .black-pill {
+    background: var(--black);
+    color: var(--white);
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+
+  /* TECHNICAL SKILLS (RIGHT COL OF GREEN SECTION) */
+  .skills-col { padding-top: 7.5rem; }
+  .skills-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .sub-serif {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--white);
+  }
+  .tool-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .tool-tile {
+    width: 46px;
+    height: 46px;
+    background: var(--cream);
+    color: var(--green-dark);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+    position: relative;
+    cursor: default;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .tool-tile:hover {
+    transform: translateY(-3px);
+    background: var(--yellow);
+    color: var(--black);
+  }
+  .tool-tile[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--black);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .tool-tile:hover::after { opacity: 1; }
+
+  .coding-label {
+    font-size: 0.84rem;
+    color: var(--muted-cream);
+    margin-bottom: 0.55rem;
+  }
+  .coding-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 1rem;
+    list-style: none;
+    font-size: 0.86rem;
+    color: var(--white);
+  }
+  .skill-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* LOWER CREAM BAND (LANGUAGE + CERTIFICATIONS + HOBBIES) */
+  .cream-band {
+    background: var(--cream);
+    padding: 4rem 5% 4.5rem;
+  }
+  .cream-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .lang-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 4.5rem;
+  }
+  .lang-col h2 {
+    font-size: 2.3rem;
+    margin-bottom: 1.4rem;
+  }
+  .lang-items {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .lang-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .lang-level {
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+
+  .act-hobby-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .act-hobby-row h2 {
+    font-size: 2.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .cream-timeline::before {
+    background: rgba(13, 13, 13, 0.22);
+  }
+  .cream-timeline .tl-item {
+    grid-template-columns: 22px 1fr;
+  }
+  .cream-timeline .tl-sub {
+    color: var(--ink);
+  }
+  .hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    text-align: center;
+  }
+  .hobby-item i {
+    font-size: 2.1rem;
+    color: var(--yellow);
+    margin-bottom: 0.7rem;
+    display: block;
+  }
+  .hobby-item p {
+    font-size: 0.83rem;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+
+  /* WORK / PROJECTS SECTION */
+  .work-band {
+    background: var(--cream-dark);
+    padding: 5rem 5%;
+    border-top: 1px solid rgba(13, 13, 13, 0.08);
+  }
+  .work-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .work-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.8rem;
+  }
+  .work-header h2 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    color: var(--black);
+  }
+  .work-header p {
+    color: var(--ink);
+    max-width: 420px;
+    font-size: 0.94rem;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .proj-card {
+    background: var(--cream);
+    border: 2px solid var(--black);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--black);
+    transition: transform 0.22s, box-shadow 0.22s;
+  }
+  .proj-card:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 6px 6px 0 var(--green);
+  }
+  .proj-badge {
+    align-self: flex-start;
+    background: var(--yellow);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 0.28rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .proj-badge.coral {
+    background: var(--coral);
+    color: var(--white);
+  }
+  .proj-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    margin-bottom: 0.65rem;
+  }
+  .proj-desc {
+    font-size: 0.88rem;
+    color: var(--ink);
+    flex: 1;
+    margin-bottom: 1.3rem;
+  }
+  .proj-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  /* GET IN TOUCH / FOOTER */
+  .contact-band {
+    background: var(--green);
+    color: var(--white);
+    padding: 5rem 5% 3.5rem;
+  }
+  .contact-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-inner h2 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    color: var(--yellow);
+    margin-bottom: 1rem;
+  }
+  .contact-lead {
+    color: var(--muted-cream);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+    max-width: 420px;
+  }
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .c-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--white);
+    text-decoration: none;
+    background: var(--green-dark);
+    padding: 0.85rem 1.15rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .c-item:hover {
+    background: var(--black);
+    transform: translateX(4px);
+  }
+  .c-item i { color: var(--yellow); width: 18px; text-align: center; }
+
+  .contact-form {
+    background: var(--cream);
+    color: var(--black);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .field input, .field textarea {
+    background: var(--white);
+    border: 1.5px solid rgba(13, 13, 13, 0.16);
+    padding: 0.75rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--black);
+    outline: none;
+  }
+  .field input:focus, .field textarea:focus {
+    border-color: var(--coral);
+  }
+  .btn-send {
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    padding: 0.95rem 1.8rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-send:hover {
+    transform: translateY(-2px);
+    background: var(--black);
+  }
+
+  footer {
+    background: var(--black);
+    color: var(--cream);
+    padding: 1.5rem 5%;
+    text-align: center;
+    font-size: 0.82rem;
+  }
+  footer a { color: var(--yellow); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 920px) {
+    .hero, .resume-inner, .lang-row, .act-hobby-row, .contact-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .projects-grid { grid-template-columns: 1fr 1fr; }
+    .hero-right { padding-bottom: 7rem; }
+    .pill-left { left: -10px; }
+    .pill-right { right: -10px; }
+    .exp-card { margin-bottom: 0; }
+    .skills-col { padding-top: 0; }
+    .lang-row { margin-bottom: 2.5rem; }
+    .lang-spacer { display: none; }
+  }
+  @media (max-width: 620px) {
+    .nav-links { display: none; }
+    .projects-grid, .skills-split, .form-row { grid-template-columns: 1fr; }
+    .hobbies-grid { grid-template-columns: repeat(2, 1fr); }
+    .portrait-box { width: 270px; height: 300px; }
+    .contact-float-card { width: 280px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#about" class="brand display">
+      <svg class="star" viewBox="0 0 24 24" fill="#F3653E" aria-hidden="true"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+      Gowri T
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About me</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact" class="nav-cta">Get in touch!</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO / ABOUT ME -->
+<section id="about" class="hero">
+  <div class="hero-left">
+    <h1 class="display">Hello,<br>I’m Gowri !</h1>
+    <p class="hero-bio">
+      Enthusiastic AI &amp; Data Science learner based in Coimbatore, India with a passion for turning raw data and ideas into intelligent solutions. Skilled in Python, Power BI, Excel analytics, SQL, and Machine Learning.
+    </p>
+    <a class="hero-pill-btn" href="https://www.linkedin.com/in/gowri-t-8151b4299/" target="_blank" rel="noopener">
+      <i class="fas fa-magnifying-glass"></i>
+      linkedin.com/in/gowri-t-8151b4299
+    </a>
+    <div class="hero-socials" aria-label="Social links">
+      <a class="hero-soc" href="https://github.com/GOWRI407" target="_blank" rel="noopener" title="GitHub"><i class="fab fa-github"></i></a>
+      <a class="hero-soc" href="mailto:gowrit2004@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+      <a class="hero-soc" href="https://wa.me/918072723087" target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a class="hero-soc" href="https://www.instagram.com/redlover_ttgg?igsh=MXR2bHBqdTZ0NnBiZA==" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a class="hero-soc" href="https://www.facebook.com/share/18RjNFkTtR/" target="_blank" rel="noopener" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="portrait-box">
+      <div class="portrait-circle">
+        <span class="portrait-initials display">GT</span>
+        <span class="portrait-role">Data &amp; AI Analyst</span>
+      </div>
+      <div class="float-pill pill-left">AI &amp; Data Science</div>
+      <div class="float-pill pill-right">Coimbatore, India</div>
+    </div>
+
+    <div class="contact-float-card">
+      <h3 class="display">Contact</h3>
+      <div class="cf-row"><i class="fas fa-location-dot"></i><span>Coimbatore, Tamil Nadu, India</span></div>
+      <a class="cf-row" href="mailto:gowrit2004@gmail.com"><i class="fas fa-envelope"></i><span>gowrit2004@gmail.com</span></a>
+      <a class="cf-row" href="tel:+918072723087"><i class="fas fa-phone"></i><span>+91 80727 23087</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME BAND (FOREST GREEN) -->
+<section id="resume" class="resume-band">
+  <div class="resume-watermark" aria-hidden="true">RESUME<br>RESUME<br>RESUME</div>
+
+  <div class="resume-inner">
+    <!-- LEFT COLUMN: EDUCATION + OVERHANGING EXPERIENCE CARD -->
+    <div>
+      <h2 class="display sec-heading-yellow">Education</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <svg class="star" viewBox="0 0 24 24" fill="#F3653E"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+          <div class="tl-year">2022–2026</div>
+          <div>
+            <div class="tl-title">Kangeyam Institute of Technology</div>
+            <div class="tl-sub">B.Tech, Artificial Intelligence and Data Science (CGPA: 7.6)</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <svg class="star" viewBox="0 0 24 24" fill="#F3653E"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+          <div class="tl-year">2020–2021</div>
+          <div>
+            <div class="tl-title">St. Mary’s Girls Higher Secondary School</div>
+            <div class="tl-sub">Higher Secondary Certificate (83%), Coimbatore</div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <svg class="star" viewBox="0 0 24 24" fill="#F3653E"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+          <div class="tl-year">2019–2020</div>
+          <div>
+            <div class="tl-title">V.L.B Janaki Ammal Girls High School</div>
+            <div class="tl-sub">Secondary School Level Certificate (81%), Coimbatore</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-card-wrap">
+        <div class="exp-card">
+          <h2 class="display">Experience</h2>
+          <div class="timeline">
+            <div class="tl-item">
+              <svg class="star" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+              <div class="tl-year">2025</div>
+              <div>
+                <div class="tl-title">Machine Learning Intern</div>
+                <div class="tl-sub">Built supervised &amp; unsupervised ML models with Python, Scikit-learn &amp; TensorFlow/Keras · Internshala (Apr – Jul 2025)</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <svg class="star" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+              <div class="tl-year">2024</div>
+              <div>
+                <div class="tl-title">AI Tool Workflow Trainee (KNIME)</div>
+                <div class="tl-sub">End-to-end data preprocessing, visualization &amp; model building · Kangeyam Institute of Technology (Sep 2024)</div>
+              </div>
+            </div>
+            <div class="tl-item">
+              <svg class="star" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+              <div class="tl-year">2026</div>
+              <div>
+                <div class="tl-title">Digital Marketing &amp; Analytics</div>
+                <div class="tl-sub">Campaign insights &amp; ROI reporting for Jai Sarvalaya, MRK, SriMaha, Hindustan &amp; Brothers Lucky Agencies (Apr – Jul 2026)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hash-pills">
+            <span class="black-pill">#Analytical</span>
+            <span class="black-pill">#ProblemSolving</span>
+            <span class="black-pill">#Detail-oriented</span>
+            <span class="black-pill">#Adaptability</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: TECHNICAL SKILLS -->
+    <div class="skills-col">
+      <h2 class="display sec-heading-yellow">Technical skills</h2>
+      <div class="skills-split">
+        <div>
+          <h3 class="sub-serif">Tools &amp; BI</h3>
+          <div class="tool-tiles">
+            <div class="tool-tile" data-tip="Python">Py</div>
+            <div class="tool-tile" data-tip="Power BI">BI</div>
+            <div class="tool-tile" data-tip="Microsoft Excel">XL</div>
+            <div class="tool-tile" data-tip="Tableau">Tb</div>
+            <div class="tool-tile" data-tip="MySQL / SQL">SQL</div>
+            <div class="tool-tile" data-tip="TensorFlow / Keras">TF</div>
+            <div class="tool-tile" data-tip="KNIME Analytics">KN</div>
+            <div class="tool-tile" data-tip="YOLOv8 Vision">CV</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sub-serif">Data &amp; ML skills</h3>
+          <div class="coding-label">Hands-on experience in:</div>
+          <ul class="coding-list">
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Scikit-learn</li>
+            <li>Matplotlib</li>
+            <li>CNN / DL</li>
+            <li>DAX &amp; KPIs</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skill-tags-row">
+        <span class="black-pill">Data Visualization</span>
+        <span class="black-pill">Machine Learning</span>
+        <span class="black-pill">Business Intelligence</span>
+        <span class="black-pill">Computer Vision</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOWER CREAM BAND: LANGUAGE + CERTIFICATIONS + HOBBIES -->
+<section class="cream-band">
+  <div class="cream-inner">
+    <div class="lang-row">
+      <div class="lang-spacer"></div>
+      <div class="lang-col">
+        <h2 class="display">Language</h2>
+        <div class="lang-items">
+          <div>
+            <div class="lang-name">English</div>
+            <div class="lang-level">Advanced</div>
+          </div>
+          <div>
+            <div class="lang-name">Tamil</div>
+            <div class="lang-level">Native</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="act-hobby-row">
+      <div>
+        <h2 class="display">Certifications</h2>
+        <div class="timeline cream-timeline">
+          <div class="tl-item">
+            <svg class="star" viewBox="0 0 24 24" fill="#F3653E"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+            <div>
+              <div class="tl-title">Data Science</div>
+              <div class="tl-sub">Intellipaat Academy</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <svg class="star" viewBox="0 0 24 24" fill="#F3653E"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+            <div>
+              <div class="tl-title">Concepts in SQL</div>
+              <div class="tl-sub">Coursera</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <svg class="star" viewBox="0 0 24 24" fill="#F3653E"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z"/></svg>
+            <div>
+              <div class="tl-title">Advanced Microsoft Power BI</div>
+              <div class="tl-sub">Coursera</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="display">Hobbies &amp; Interests</h2>
+        <div class="hobbies-grid">
+          <div class="hobby-item">
+            <i class="fas fa-chart-pie"></i>
+            <p>Data<br>Storytelling</p>
+          </div>
+          <div class="hobby-item">
+            <i class="fas fa-brain"></i>
+            <p>AI &amp; Computer<br>Vision</p>
+          </div>
+          <div class="hobby-item">
+            <i class="fas fa-palette"></i>
+            <p>Dashboard<br>Design</p>
+          </div>
+          <div class="hobby-item">
+            <i class="fas fa-bullhorn"></i>
+            <p>Digital<br>Marketing</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / PROJECTS -->
+<section id="work" class="work-band">
+  <div class="work-inner">
+    <div class="work-header">
+      <h2 class="display">Selected Work</h2>
+      <p>Dashboards, machine learning models, and computer vision projects turning raw data into decisions.</p>
+    </div>
+
+    <div class="projects-grid">
+      <a class="proj-card" href="https://github.com/GOWRI407/B-J-SALE-DASHBOARD-EXCEL" target="_blank" rel="noopener">
+        <span class="proj-badge">Excel</span>
+        <div class="proj-title">B&amp;J Biscuits Sales Dashboard</div>
+        <p class="proj-desc">Cleaned sales data and built interactive PivotTables and charts in Excel to track sales, products, regions, and performance.</p>
+        <span class="proj-link"><i class="fab fa-github"></i> GOWRI407 / B-J-SALE-DASHBOARD-EXCEL ↗</span>
+      </a>
+
+      <a class="proj-card" href="https://github.com/GOWRI407/Drug-Sales-Analysis-PowerBI-project-" target="_blank" rel="noopener">
+        <span class="proj-badge">Power BI</span>
+        <div class="proj-title">Drug Sales Dashboard</div>
+        <p class="proj-desc">Interactive Power BI dashboard using data cleaning, DAX measures, KPIs, and dynamic filters to uncover sales trends and product performance.</p>
+        <span class="proj-link"><i class="fab fa-github"></i> GOWRI407 / Drug-Sales-Analysis-PowerBI-project- ↗</span>
+      </a>
+
+      <a class="proj-card" href="https://github.com/GOWRI407/life-tracker" target="_blank" rel="noopener">
+        <span class="proj-badge coral">Python</span>
+        <div class="proj-title">Personal Life Tracker</div>
+        <p class="proj-desc">Python application for tracking daily habits, goals, and personal progress with structured data logging and insights.</p>
+        <span class="proj-link"><i class="fab fa-github"></i> GOWRI407 / life-tracker ↗</span>
+      </a>
+
+      <a class="proj-card" href="https://github.com/GOWRI407" target="_blank" rel="noopener">
+        <span class="proj-badge coral">GitHub</span>
+        <div class="proj-title">All Repositories &amp; Code</div>
+        <p class="proj-desc">Explore all ongoing Python, Machine Learning, SQL, Power BI, and Excel analytics projects on my GitHub profile.</p>
+        <span class="proj-link"><i class="fab fa-github"></i> github.com/GOWRI407 ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GET IN TOUCH -->
+<section id="contact" class="contact-band">
+  <div class="contact-inner">
+    <div>
+      <h2 class="display">Get in touch!</h2>
+      <p class="contact-lead">Open to Data Analyst, Business Intelligence, and Machine Learning opportunities or collaborations.</p>
+      <div class="contact-list">
+        <a class="c-item" href="mailto:gowrit2004@gmail.com"><i class="fas fa-envelope"></i> gowrit2004@gmail.com</a>
+        <a class="c-item" href="https://wa.me/918072723087" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> +91 80727 23087</a>
+        <a class="c-item" href="https://www.linkedin.com/in/gowri-t-8151b4299/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> linkedin.com/in/gowri-t-8151b4299</a>
+        <a class="c-item" href="https://github.com/GOWRI407" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/GOWRI407</a>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="subject">Subject</label>
+        <input id="subject" type="text" placeholder="Project or opportunity">
+      </div>
+      <div class="field">
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="4" placeholder="Tell me about your project or role..." required></textarea>
+      </div>
+      <button type="submit" class="btn-send">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Gowri T · AI &amp; Data Science · Coimbatore, India · <a href="https://github.com/GOWRI407" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-send');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#2F4533';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
